@@ -16,7 +16,7 @@ $date = Carbon::yesterday('Asia/Tokyo');
 if ($day_specified) {
     $date = new Carbon(file_get_contents("docs/{$version}/recorded_day.json"))->timezone('Asia/Tokyo');
     $date = $date->subDay();
-    if ($date->isBefore(Carbon::parse('2020-01-01'))) {
+    if ($date->isBefore(Carbon::parse('2016-01-01'))) {
         exit;
     }
 }
