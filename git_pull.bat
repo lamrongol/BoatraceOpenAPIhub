@@ -1,3 +1,3 @@
 
 cd %~dp0
-git pull
+git pull --no-edit
