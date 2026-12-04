@@ -164,6 +164,19 @@ fn convert_v3_to_v1(original: &PathBuf, converted_file: &PathBuf) {
             }
             body_json["result"]["racers"] = Value::Object(racers_map);
         }
+        //preview
+        {
+            let racers = body_json["preview"]["racers"].as_array();
+            if racers.is_some(){
+                let mut racers_map = serde_json::Map::new();
+                for racer in racers.unwrap().iter() {
+                    let number = racer["entry_number"].as_i64().unwrap();
+                    racers_map.insert(number.to_string(), racer.clone());
+                }
+                body_json["preview"]["racers"] = Value::Object(racers_map);
+            }
+        }
+
 
         let body: Body = serde_json::from_str(&serde_json::to_string(&body_json).unwrap()).unwrap();
         stadium_obj.races.insert(race_number, body);
